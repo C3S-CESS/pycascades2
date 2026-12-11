@@ -1,0 +1,27 @@
+name: pycascades pipeline
+on: [push]
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 5
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Conda
+      uses: conda-incubator/setup-miniconda@v3
+      with:
+        auto-update-conda: true
+        python-version: "3.10"
+        environment-file: environment.yml
+        activate-environment: pycascades
+    - name: Lint
+      shell: bash -el {0}
+      run: |
+        conda install -y pycodestyle
+        python -m pycodestyle --show-source --show-pep8 --ignore=E133,E203,E221,E251,W503,E402 pycascades/core/**/*.py
+    - name: Test
+      shell: bash -el {0}
+      run: |
+        python -m unittest pycascades/tests/test_core.py
