@@ -33,7 +33,7 @@ Two modules are built with the pycascades 2.0 framework: (i) The tipping point e
 Tip'Em is a tipping point emulator for the simulation of interconnected tipping dynamics of five Earth system tipping elements: The Atlantic Meridional Overturning Circulation (AMOC), the Amazon rainforest, the Greenland and West Antarctic ice sheets, and the permafrost. 
 Tip'Em is calibrated to Earth system models and other process-resolving models, and offers a Monte-Carlo ensemble based probabilistic approach to tipping risk assessment.
 
-This is Tip'Em version 1.0. Here, the ensemble configuration for Latin Hypercube sampling (LHS) is provided together with the model software. The file test_tipem.py provides an example usage of tipem without LHS.
+This is Tip'Em version 1.0. Here, the ensemble configuration for Latin Hypercube sampling (LHS) is provided together with the model software. The file test_tipem.py provides an example usage of tipem without LHS. The notebook tipem_run provides the full ensemble approach to reproduce the paper results.
 
 Contact: Niki Lohmann (lohmann@c3s.uni-frankfurt.de), Nico Wunderling (wunderling@c3s.uni-frankfurt.de)
 
